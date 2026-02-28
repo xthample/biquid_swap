@@ -1,0 +1,19 @@
+{
+  "name": "biquid-swap-contracts",
+  "version": "1.0.0",
+  "description": "Biquid Swap AMM contracts – Bitcoin L1 / OP_NET",
+  "scripts": {
+    "build:biq":    "npx asc src/BiqToken.ts   --outFile build/BiqToken.wasm   --optimize --runtime stub",
+    "build:pair":   "npx asc src/BiqPair.ts    --outFile build/BiqPair.wasm    --optimize --runtime stub",
+    "build:router": "npx asc src/BiqRouter.ts  --outFile build/BiqRouter.wasm  --optimize --runtime stub",
+    "build":        "npm run build:biq && npm run build:pair && npm run build:router",
+    "deploy":       "node scripts/deploy.js"
+  },
+  "dependencies": {
+    "@btc-vision/btc-runtime": "^1.0.0",
+    "@btc-vision/opnet": "^1.0.0"
+  },
+  "devDependencies": {
+    "assemblyscript": "^0.27.0"
+  }
+}
